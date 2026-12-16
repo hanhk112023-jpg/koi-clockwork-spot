@@ -1,0 +1,26 @@
+/* Koi & Clockwork page shell: one centred 1280x720 canvas on a deep teal
+   backdrop, no scrollbars, no network fonts or images. */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; height: 100%; }
+body {
+  background: radial-gradient(120% 120% at 50% 0%, #123b3f 0%, #081e24 70%);
+  display: grid;
+  place-items: center;
+  font-family: Georgia, "Times New Roman", serif;
+  overflow: hidden;
+}
+#stage { position: relative; width: min(100vw, calc(100vh * 16 / 9)); }
+#board {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(232, 197, 120, 0.35);
+  cursor: crosshair;
+  outline: none;
+}
+#board:focus-visible { box-shadow: 0 24px 70px rgba(0,0,0,.55), 0 0 0 3px #e8c578; }
+#fallback {
+  position: absolute; inset: auto 0 12px 0; margin: 0; text-align: center;
+  color: #cfe3dd; font-size: 15px; pointer-events: none; opacity: 0;
+}
